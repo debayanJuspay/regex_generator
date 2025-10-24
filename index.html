@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pin Code Regex Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📍 Pin Code Regex Generator</h1>
+            <p>Enter your pin codes and generate a regex pattern that matches all of them</p>
+        </header>
+        
+        <main>
+            <div class="input-section">
+                <div class="state-selection">
+                    <label for="stateSelect">Quick Select by State/Region:</label>
+                    <div class="select-container">
+                        <select id="stateSelect" multiple>
+                            <option value="all">🇮🇳 All India</option>
+                            <optgroup label="States & Union Territories">
+                                <option value="110">Delhi (110xxx)</option>
+                                <option value="111">Delhi NCR Extended (111xxx)</option>
+                                <option value="120">Haryana (120xxx)</option>
+                                <option value="121">Haryana Extended (121xxx)</option>
+                                <option value="122">Haryana & Punjab Border (122xxx)</option>
+                                <option value="123">Punjab (123xxx)</option>
+                                <option value="201">Uttar Pradesh (201xxx)</option>
+                            </optgroup>
+                        </select>
+                        <button id="loadByState" class="btn btn-state">Load Selected States</button>
+                    </div>
+                    <div id="selectedStates" class="selected-states">
+                        Hold Ctrl/Cmd and click to select multiple states
+                    </div>
+                </div>
+                
+                <label for="pinCodes">Enter Pin Codes (one per line):</label>
+                <textarea 
+                    id="pinCodes" 
+                    placeholder="110000&#10;110001&#10;110002&#10;... or use state selection above"
+                    rows="12"
+                ></textarea>
+                <div class="button-group">
+                    <button id="generateRegex" class="btn btn-primary">Generate Regex</button>
+                    <button id="clearInput" class="btn btn-secondary">Clear</button>
+                    <button id="sampleData" class="btn btn-tertiary">Load Sample Data</button>
+                </div>
+            </div>
+            
+            <div class="output-section">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Pin Codes:</span>
+                        <span id="totalCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Unique Pin Codes:</span>
+                        <span id="uniqueCount">0</span>
+                    </div>
+                </div>
+                
+                <div class="regex-output">
+                    <label for="regexResult">Generated Regex Pattern:</label>
+                    <div class="regex-container">
+                        <textarea 
+                            id="regexResult" 
+                            readonly 
+                            placeholder="Your regex pattern will appear here..."
+                            rows="8"
+                        ></textarea>
+                        <button id="copyRegex" class="copy-btn" title="Copy to clipboard">
+                            📋
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="regex-explanation">
+                    <h3>Pattern Explanation:</h3>
+                    <div id="explanation" class="explanation-content">
+                        Enter pin codes and generate regex to see explanation.
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>💡 Tip: The generated regex uses alternation (|) to match any of the provided pin codes.</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
